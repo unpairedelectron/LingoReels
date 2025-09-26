@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev Server",
+      "type": "shell",
+      "command": "npm run dev",
+      "group": "build",
+      "problemMatcher": ["$eslint-stylish"],
+      "isBackground": true
+    },
+    {
+      "label": "Process Sample",
+      "type": "shell",
+      "command": "npm run process:one -- ./sample_videos/sample.mp4",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+config:
+  target: 'http://localhost:3000'
+  phases:
+    - duration: 60
+      arrivalRate: 5
+      name: Warm up
+    - duration: 120
+      arrivalRate: 10
+      name: Load test
+  defaults:
+    headers:
+      x-api-key: 'your-api-key'  # Replace with actual key
+
+scenarios:
+  - name: 'Upload and poll job'
+    weight: 70
+    flow:
+      - post:
+          url: '/api/upload'
+          formData:
+            file: 'sample_videos/sample.mp4'  # Adjust path
+            action: 'subtitles'
+            template: 'neon'
+          capture:
+            json: '$.jobId'
+            as: 'jobId'
+      - loop:
+          - get:
+              url: '/api/job/{{ jobId }}'
+          - think: 2
+        count: 10
+        whileTrue: 'status !== "done"'
+
+  - name: 'Reels feed'
+    weight: 30
+    flow:
+      - get:
+          url: '/reels'
